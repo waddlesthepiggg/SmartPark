@@ -1,0 +1,6 @@
+2026-05-10 09:54:54.648192+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "PARKING_LOTS" not found (this database is empty); SQL statement:
+SELECT * FROM parking_lots [42104-240]
+2026-05-10 10:31:01.625494+08:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "VEHICLE" not found (this database is empty); SQL statement:
+SELECT * FROM vehicle [42104-240]
