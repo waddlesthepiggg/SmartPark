@@ -39,7 +39,7 @@ public class ParkingLotServiceImpl implements ParkingLotService{
         if (occupied <= capacity ) {
             vehicle.setParkingLot(parkingLot);
             parkingLot.setOccupiedSpaces(occupied+1);
-            System.out.println(parkingLot);
+            parkingLotRepository.save(parkingLot);
             return new ResponseEntity<>("Check-in successful.", HttpStatus.OK);
         } else {
             throw new ParkingLotFullException("Parking Lot is full. Please try other parking lots");
@@ -53,6 +53,8 @@ public class ParkingLotServiceImpl implements ParkingLotService{
         int occupied = parkingLot.getOccupiedSpaces();
         vehicle.setParkingLot(null);
         parkingLot.setOccupiedSpaces(occupied-1);
+        vehicleRepository.save(vehicle);
+        parkingLotRepository.save(parkingLot);
         return new ResponseEntity("Check-out successful", HttpStatus.OK);
     }
     //Viewing current occupancy and availability of a parking lot
